@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:paddingTop="8dp"
+    android:paddingBottom="8dp"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp"
+    android:gravity="center_vertical">
+
+    <!-- Student Name Input -->
+    <EditText
+        android:id="@+id/edit_text_student_name"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:hint="Student Name (Required)"
+        android:inputType="textCapWords"
+        android:padding="8dp"
+        android:background="@drawable/rounded_border"
+        android:layout_marginEnd="8dp"/>
+
+    <!-- Student Number/ID Input -->
+    <EditText
+        android:id="@+id/edit_text_student_number"
+        android:layout_width="100dp"
+        android:layout_height="wrap_content"
+        android:hint="ID (Optional)"
+        android:inputType="number"
+        android:padding="8dp"
+        android:background="@drawable/rounded_border"
+        android:layout_marginEnd="8dp"/>
+
+    <!-- Button to remove the row -->
+    <ImageView
+        android:id="@+id/button_remove_student"
+        android:layout_width="30dp"
+        android:layout_height="30dp"
+        android:src="@android:drawable/ic_delete"
+        android:contentDescription="Remove student"
+        android:clickable="true"
+        android:focusable="true"/>
+
+</LinearLayout>
