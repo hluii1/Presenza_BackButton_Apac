@@ -37,6 +37,8 @@ public class AttendanceHistoryActivity extends AppCompatActivity {
         TextView classInfo = findViewById(R.id.text_class_info);
         classInfo.setText(String.format("%s - %s", classData.subject, classData.className));
 
+        findViewById(R.id.icon_back_button).setOnClickListener(v -> finish());
+
         // Sets up the RecyclerView to display the list of attendance logs.
         RecyclerView recyclerView = findViewById(R.id.history_recycler_view);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));

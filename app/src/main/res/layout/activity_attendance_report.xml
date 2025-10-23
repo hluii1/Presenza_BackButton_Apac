@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -7,6 +8,20 @@
     android:fitsSystemWindows="true"
     android:padding="16dp"
     tools:context=".AttendanceReportActivity">
+
+    <ImageView
+        android:id="@+id/icon_back_button"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentStart="true"
+        android:layout_marginTop="16dp"
+        android:src="@drawable/ic_arrow_back"
+        app:tint="@color/black"
+        android:contentDescription="Back"
+        android:clickable="true"
+        android:focusable="true"
+        android:padding="8dp"/>
 
     <TextView
         android:id="@+id/text_header_attendance_report"

@@ -100,6 +100,8 @@ public class AddStudentsActivity extends AppCompatActivity {
         buttonSortByFirstName = findViewById(R.id.button_sort_first_name);
         buttonSortByLastName = findViewById(R.id.button_sort_last_name);
 
+        findViewById(R.id.icon_back_button).setOnClickListener(v -> finish());
+
         setupUIMode();
 
         if (isEditing && classId != -1) {

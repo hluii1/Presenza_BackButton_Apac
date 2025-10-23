@@ -41,6 +41,8 @@ public class SettingsActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_settings);
 
+        findViewById(R.id.icon_back_button).setOnClickListener(v -> finish());
+
         dbManager = new DatabaseManager(this);
 
         backupLauncher = registerForActivityResult(
@@ -65,6 +67,8 @@ public class SettingsActivity extends AppCompatActivity {
         buttonRestoreData = findViewById(R.id.button_restore_data);
         buttonClearAllData = findViewById(R.id.button_clear_all_data);
         buttonLogout = findViewById(R.id.button_logout);
+
+        findViewById(R.id.icon_back_button).setOnClickListener(v -> finish());
 
         buttonBackupData.setOnClickListener(v -> startFileCreationIntent());
         buttonRestoreData.setOnClickListener(v -> startRestoreProcess());

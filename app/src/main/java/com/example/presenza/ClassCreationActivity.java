@@ -23,6 +23,8 @@ public class ClassCreationActivity extends AppCompatActivity {
         classNameEditText = findViewById(R.id.edit_text_class_name);
         addStudentsButton = findViewById(R.id.button_add_students);
 
+        findViewById(R.id.icon_back_button).setOnClickListener(v -> finish());
+
         addStudentsButton.setOnClickListener(v -> {
             String subject = subjectEditText.getText().toString().trim();
             String className = classNameEditText.getText().toString().trim();

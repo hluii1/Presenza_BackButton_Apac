@@ -48,6 +48,10 @@ public class ClassEditingActivity extends AppCompatActivity {
         deleteClassText = findViewById(R.id.text_delete_class);
         saveChangesButton = findViewById(R.id.button_save_changes);
 
+        findViewById(R.id.icon_back_button).setOnClickListener(v -> finish());
+
+        findViewById(R.id.icon_back_button).setOnClickListener(v -> finish());
+
         loadClassData(classId);
 
         editStudentsButton.setOnClickListener(v -> {

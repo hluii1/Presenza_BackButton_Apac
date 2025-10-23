@@ -69,6 +69,8 @@ public class TakeAttendanceActivity extends AppCompatActivity {
         buttonFinishAttendance = findViewById(R.id.button_finish_attendance);
         textPresentCount = findViewById(R.id.text_present_count);
 
+        findViewById(R.id.icon_back_button).setOnClickListener(v -> onBackPressed());
+
         Intent intent = getIntent();
         currentClassId = intent.getLongExtra("CLASS_ID", -1);
 

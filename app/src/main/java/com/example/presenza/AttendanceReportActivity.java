@@ -55,6 +55,8 @@ public class AttendanceReportActivity extends AppCompatActivity {
         TextView reportDate = findViewById(R.id.text_report_date);
         reportDate.setText(currentLog.date);
 
+        findViewById(R.id.icon_back_button).setOnClickListener(v -> finish());
+
         // Sets up the RecyclerView to display the list of students and their attendance status.
         RecyclerView recyclerView = findViewById(R.id.report_recycler_view);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
