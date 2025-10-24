@@ -33,8 +33,19 @@ public class ChangePasswordActivity extends AppCompatActivity {
         buttonUpdatePassword = findViewById(R.id.button_update_password);
 
         // Set up Listener
-        buttonUpdatePassword.setOnClickListener(v -> attemptPasswordChange());
+        buttonUpdatePassword.setOnClickListener(v -> showUpdatePasswordConfirmation());
+
     }
+
+    private void showUpdatePasswordConfirmation() {
+        new androidx.appcompat.app.AlertDialog.Builder(this)
+                .setTitle("Confirm Password Update")
+                .setMessage("Are you sure you want to update your password?")
+                .setPositiveButton("Yes", (dialog, which) -> attemptPasswordChange())
+                .setNegativeButton("No", null)
+                .show();
+    }
+
 
     /**
      * Handles validation and the attempt to change the password.

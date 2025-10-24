@@ -29,7 +29,7 @@ public class SettingsActivity extends AppCompatActivity {
     private Button buttonBackupData;
     private Button buttonRestoreData;
     private Button buttonClearAllData;
-    private Button buttonLogout;
+
 
     private DatabaseManager dbManager;
 
@@ -66,14 +66,14 @@ public class SettingsActivity extends AppCompatActivity {
         buttonBackupData = findViewById(R.id.button_backup_data);
         buttonRestoreData = findViewById(R.id.button_restore_data);
         buttonClearAllData = findViewById(R.id.button_clear_all_data);
-        buttonLogout = findViewById(R.id.button_logout);
+
 
         findViewById(R.id.icon_back_button).setOnClickListener(v -> finish());
 
         buttonBackupData.setOnClickListener(v -> startFileCreationIntent());
         buttonRestoreData.setOnClickListener(v -> startRestoreProcess());
         buttonClearAllData.setOnClickListener(v -> confirmClearAllData());
-        buttonLogout.setOnClickListener(v -> logoutUser());
+
     }
 
     private void startFileCreationIntent() {
@@ -172,11 +172,4 @@ public class SettingsActivity extends AppCompatActivity {
         startActivity(intent);
     }
 
-    private void logoutUser() {
-        new SessionManager(this).clearSession();
-        Intent intent = new Intent(SettingsActivity.this, LoginActivity.class);
-        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-        startActivity(intent);
-        finish();
-    }
 }

@@ -58,7 +58,7 @@ public class ProfileActivity extends AppCompatActivity {
         Button changePasswordButton = findViewById(R.id.button_change_password);
 
         findViewById(R.id.icon_back_button).setOnClickListener(v -> finish());
-        findViewById(R.id.button_logout).setOnClickListener(v -> handleLogout());
+        findViewById(R.id.button_logout).setOnClickListener(v -> showLogoutConfirmation());
 
         setupImagePickerLauncher();
         loadProfileData();
@@ -190,4 +190,13 @@ public class ProfileActivity extends AppCompatActivity {
         startActivity(loginIntent);
         finish();
     }
+    private void showLogoutConfirmation() {
+            new AlertDialog.Builder(this)
+            .setTitle("Confirm Logout")
+            .setMessage("Are you sure you want to log out?")
+            .setPositiveButton("Logout", (dialog, which) -> handleLogout())
+            .setNegativeButton("Cancel", null)
+            .show();
+    }
 }
+

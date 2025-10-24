@@ -90,12 +90,14 @@ public class TakeAttendanceActivity extends AppCompatActivity {
         setupDate();
         loadAttendanceForDate(currentAttendanceDate);
 
-        buttonFinishAttendance.setOnClickListener(v -> saveAndFinish());
+        buttonFinishAttendance.setOnClickListener(v -> showFinishConfirmationDialog());
         findViewById(R.id.button_edit_daily_notes).setOnClickListener(v -> showNotesDialog());
         findViewById(R.id.icon_prev_day).setOnClickListener(v -> navigateToDate(-1));
         findViewById(R.id.icon_next_day).setOnClickListener(v -> navigateToDate(1));
-        findViewById(R.id.button_reset_attendance).setOnClickListener(v -> resetAttendanceStatusToDefault());
+        findViewById(R.id.button_reset_attendance).setOnClickListener(v -> showResetConfirmationDialog());
+
     }
+
 
     private void setupDate() {
         SimpleDateFormat displaySdf = new SimpleDateFormat("EEE | MMM dd yyyy", Locale.getDefault());
@@ -300,4 +302,24 @@ public class TakeAttendanceActivity extends AppCompatActivity {
                 .setNeutralButton("Cancel", null)
                 .show();
     }
+    private void showResetConfirmationDialog() {
+        new AlertDialog.Builder(this)
+                .setTitle("Confirm Reset")
+                .setMessage("Are you sure you want to reset all students' attendance to 'Present'? This action cannot be undone.")
+                .setPositiveButton("Reset", (dialog, which) -> {
+                    resetAttendanceStatusToDefault();
+                    Toast.makeText(this, "Attendance has been reset.", Toast.LENGTH_SHORT).show();
+                })
+                .setNegativeButton("Cancel", null)
+                .show();
+        }
+    private void showFinishConfirmationDialog() {
+        new AlertDialog.Builder(this)
+                .setTitle("Finish Attendance")
+                .setMessage("Are you sure you want to finish and save today's attendance?")
+                .setPositiveButton("Yes", (dialog, which) -> saveAndFinish())
+                .setNegativeButton("No", null)
+                .show();
+    }
+
 }

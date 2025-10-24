@@ -2,6 +2,7 @@ package com.example.presenza;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
@@ -13,6 +14,7 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
+
 
 import com.example.presenza.DatabaseManager.StudentData;
 
@@ -102,6 +104,21 @@ public class AddStudentsActivity extends AppCompatActivity {
 
         findViewById(R.id.icon_back_button).setOnClickListener(v -> finish());
 
+
+        findViewById(R.id.icon_back_button).setOnClickListener(v -> {
+            if (!TextUtils.isEmpty(editTextStudentData.getText().toString().trim())) {
+                new androidx.appcompat.app.AlertDialog.Builder(this)
+                        .setTitle("Discard Changes?")
+                        .setMessage("You might have unsaved student data. Please check carefully before going back. Do you really want to go back?")
+                        .setPositiveButton("Yes", (dialog, which) -> finish())
+                        .setNegativeButton("No", null)
+                        .show();
+            } else {
+                finish();
+            }
+        });
+
+
         setupUIMode();
 
         if (isEditing && classId != -1) {
@@ -121,7 +138,10 @@ public class AddStudentsActivity extends AppCompatActivity {
             parseInputData();
             saveAndNavigate(true);
         });
+
     }
+
+
 
     private void setupUIMode() {
         TextView instructions = findViewById(R.id.text_instructions);
@@ -259,4 +279,7 @@ public class AddStudentsActivity extends AppCompatActivity {
             }
         }
     }
+
+
 }
+
